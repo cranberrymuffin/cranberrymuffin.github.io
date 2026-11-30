@@ -17,6 +17,7 @@ import ThreeJsPlayground from './portfolio/ThreeJsPlayground';
 import JSONParserBlogPost from './writing/json-parser';
 import DogLinkedInBlogPost from './writing/dog-linkedin';
 import GetUpBlogPost from './writing/get-up';
+import TouchToConnectBlogPost from './writing/touch-to-connect';
 import LinkedInProfile from './linkedin/linkedin';
 import DogLinkedInProfile from './linkedin/dog-linkedin';
 
@@ -46,6 +47,10 @@ export default function App() {
         <Route path="/blog/path-recorder" element={<PathRecorderBlogPost />} />
         <Route path="/blog/dog-linkedin" element={<DogLinkedInBlogPost />} />
         <Route path="/blog/get-up" element={<GetUpBlogPost />} />
+        <Route
+          path="/blog/touch-to-connect"
+          element={<TouchToConnectBlogPost />}
+        />
       </Routes>
     </div>
   );

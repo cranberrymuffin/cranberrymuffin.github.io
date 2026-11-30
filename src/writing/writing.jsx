@@ -4,6 +4,11 @@ import './writing.css';
 
 const POSTS = [
   {
+    date: 'November 29, 2026',
+    path: '/blog/touch-to-connect',
+    title: 'The asymmetry of social media',
+  },
+  {
     date: 'July 18, 2026',
     path: '/blog/get-up',
     title: 'What I Learned From Getting Knocked Down',
