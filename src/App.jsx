@@ -1,11 +1,11 @@
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, useLocation } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import ScrollToTop from './ScrollToTop';
 import { PageViewTracker } from './analytics/goatcounter';
 import Resume from './resume/resume';
 import Home from './home/Home';
 import Animation from './home/Animation';
-import Writing from './writing/writing';
+import Writing, { POSTS } from './writing/writing';
 import ValentineBlogPost from './writing/valentine';
 import TicTacToeBlogPost from './writing/tic-tac-toe';
 import SnowstormBlogPost from './writing/snowstorm';
@@ -22,10 +22,16 @@ import LinkedInProfile from './linkedin/linkedin';
 import DogLinkedInProfile from './linkedin/dog-linkedin';
 
 export default function App() {
+  const { pathname } = useLocation();
+  const post = POSTS.find(p => p.path.toLowerCase() === pathname.toLowerCase());
+  const title = post ? post.title : 'cranberrymuffin';
+
   return (
     <div>
+      {/* Link previews (iMessage) run the page's JS, so this title is used. */}
       <Helmet>
-        <title>cranberrymuffin</title>
+        <title>{title}</title>
+        <meta property="og:title" content={title} />
       </Helmet>
       <ScrollToTop />
       <PageViewTracker />

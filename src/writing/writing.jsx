@@ -2,7 +2,7 @@ import Navigation from '../navigation/Navigation';
 import { ListReadCount, useBlogReadCounts } from '../analytics/goatcounter';
 import './writing.css';
 
-const POSTS = [
+export const POSTS = [
   {
     date: 'November 29, 2026',
     path: '/blog/touch-to-connect',
