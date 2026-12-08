@@ -64,15 +64,28 @@ export function useBlogReadCounts() {
 
   useEffect(() => {
     let cancelled = false;
-    fetch(`${READ_COUNT_URL}/?all`)
-      .then(res => {
-        if (!res.ok) throw new Error(res.statusText);
-        return res.json();
-      })
-      .then(data => !cancelled && setCounts(data.counts))
-      .catch(() => {});
+    let timer;
+
+    // The first request can fail (cold worker, upstream rate limit), so retry
+    // with a growing delay instead of leaving the counts blank until a refresh.
+    const load = (attempt = 0) => {
+      fetch(`${READ_COUNT_URL}/?all`)
+        .then(res => {
+          if (!res.ok) throw new Error(res.statusText);
+          return res.json();
+        })
+        .then(data => !cancelled && setCounts(data.counts))
+        .catch(() => {
+          if (!cancelled && attempt < 4) {
+            timer = setTimeout(() => load(attempt + 1), 1000 * (attempt + 1));
+          }
+        });
+    };
+    load();
+
     return () => {
       cancelled = true;
+      clearTimeout(timer);
     };
   }, []);
 
