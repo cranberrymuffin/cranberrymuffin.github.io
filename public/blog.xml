@@ -16,13 +16,6 @@
 
     <!-- Stories here -->
     <item>
-      <title>I am a meat proxy</title>
-      <link>https://cranberrymuffin.io/#/blog/meat-proxy</link>
-      <description>At work, AI writes, reviews, and ships the code. Today it even asked my coworkers for feedback for me. I don't want to be a meat proxy anymore. I want to spend my time deciding what users experience and building products they love.</description>
-      <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
-      <guid>https://cranberrymuffin.io/#/blog/meat-proxy</guid>
-    </item>
-    <item>
       <title>The asymmetry of social media</title>
       <link>https://cranberrymuffin.io/#/blog/touch-to-connect</link>
       <description>Social media keeps every friend forever, but real friendships fade unless we keep seeing each other. I built a series of proximity-based apps where connections only form when people meet in person, and expire unless they meet again.</description>

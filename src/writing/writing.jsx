@@ -4,11 +4,6 @@ import './writing.css';
 
 export const POSTS = [
   {
-    date: 'December 14, 2026',
-    path: '/blog/meat-proxy',
-    title: 'I am a meat proxy',
-  },
-  {
     date: 'November 29, 2026',
     path: '/blog/touch-to-connect',
     title: 'The asymmetry of social media',

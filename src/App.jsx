@@ -18,7 +18,6 @@ import JSONParserBlogPost from './writing/json-parser';
 import DogLinkedInBlogPost from './writing/dog-linkedin';
 import GetUpBlogPost from './writing/get-up';
 import TouchToConnectBlogPost from './writing/touch-to-connect';
-import MeatProxyBlogPost from './writing/meat-proxy';
 import LinkedInProfile from './linkedin/linkedin';
 import DogLinkedInProfile from './linkedin/dog-linkedin';
 
@@ -58,7 +57,6 @@ export default function App() {
           path="/blog/touch-to-connect"
           element={<TouchToConnectBlogPost />}
         />
-        <Route path="/blog/meat-proxy" element={<MeatProxyBlogPost />} />
       </Routes>
     </div>
   );
